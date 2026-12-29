@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+*.wav
+*.vhd
+*.DAT
+*.EXE
+tutorial/scripts/original/PPersia2/
+tutorial/scripts/trabalho/
+tutorial/scripts/pronto/

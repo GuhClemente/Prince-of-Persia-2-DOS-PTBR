@@ -1,0 +1,15 @@
+{
+ "_leia": "candidatas = codigos para testar com audicao.py; elenco = a voz escolhida de cada personagem. Use vozes suas ou que voce tenha direito de usar.",
+ "candidatas": {
+  "narrador": [],
+  "jaffar": [],
+  "princesa": [],
+  "mae": []
+ },
+ "elenco": {
+  "narrador": "",
+  "jaffar": "",
+  "princesa": "",
+  "mae": ""
+ }
+}
