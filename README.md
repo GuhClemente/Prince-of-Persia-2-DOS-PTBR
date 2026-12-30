@@ -4,9 +4,17 @@
 
 **Tradução e dublagem por [@GuhClemente](https://youtube.com/@GuhClemente)**
 
-### [Baixar o patch para o Karamelo, no PC](https://github.com/GuhClemente/Prince-of-Persia-2-DOS-PTBR/raw/main/pacotes/Prince2_PTBR_Karamelo.zip)
+## Baixar
 
-### [Baixar o patch para o MiSTer FPGA](https://github.com/GuhClemente/Prince-of-Persia-2-DOS-PTBR/raw/main/pacotes/Prince2_PTBR_MiSTer.zip)
+| O que é | Download | Tamanho |
+|---|---|---|
+| **Patch para PC, com o Karamelo** | [Prince2_PTBR_Karamelo.zip](https://github.com/GuhClemente/Prince-of-Persia-2-DOS-PTBR/releases/latest/download/Prince2_PTBR_Karamelo.zip) | 1,1 MB |
+| **Patch para MiSTer FPGA** | [Prince2_PTBR_MiSTer.zip](https://github.com/GuhClemente/Prince-of-Persia-2-DOS-PTBR/releases/latest/download/Prince2_PTBR_MiSTer.zip) | 1,1 MB |
+| Tutorial completo, com os scripts | [Tutorial_Prince2_DOS.zip](https://github.com/GuhClemente/Prince-of-Persia-2-DOS-PTBR/releases/latest/download/Tutorial_Prince2_DOS.zip) | 8,2 MB |
+| Tutorial em PDF | [Tutorial_Prince2_DOS.pdf](https://github.com/GuhClemente/Prince-of-Persia-2-DOS-PTBR/releases/latest/download/Tutorial_Prince2_DOS.pdf) | 4,8 MB |
+| Vídeo: como a tradução foi feita | [Video_Prince2_DOS.mp4](https://github.com/GuhClemente/Prince-of-Persia-2-DOS-PTBR/releases/latest/download/Video_Prince2_DOS.mp4) | 21,9 MB |
+
+[Ver todas as versões](https://github.com/GuhClemente/Prince-of-Persia-2-DOS-PTBR/releases)
 
 > **O jogo não vem junto.** Você precisa da sua própria cópia, em inglês e sem modificação. O patch cria uma versão em português e não altera o seu original.
 
@@ -26,7 +34,7 @@
 
 ### No PC, com o Karamelo
 
-1. Baixe o [Karamelo Emulador](https://karamelo-emu.com), que é grátis, e o patch.
+1. Baixe o [Karamelo Emulador](https://karamelo-emu.com), que é grátis, e o [patch para o Karamelo](https://github.com/GuhClemente/Prince-of-Persia-2-DOS-PTBR/releases/latest/download/Prince2_PTBR_Karamelo.zip).
 2. Extraia o patch e arraste o zip (ou a pasta) do seu jogo para cima de `Montar.bat`.
 3. Copie o arquivo criado, `Prince of Persia 2 PT-BR.zip`, para a pasta `roms\DOS` do Karamelo.
 4. Abra o jogo pelo menu, em MS-DOS.
@@ -34,7 +42,7 @@
 ### No MiSTer FPGA
 
 1. O jogo original já precisa funcionar no core ao486, num disco `.vhd` dentro de `games/AO486`.
-2. Baixe o patch, extraia e copie `Prince2_PTBR.sh` para a pasta `Scripts` do cartão.
+2. Baixe o [patch para o MiSTer](https://github.com/GuhClemente/Prince-of-Persia-2-DOS-PTBR/releases/latest/download/Prince2_PTBR_MiSTer.zip), extraia e copie `Prince2_PTBR.sh` para a pasta `Scripts` do cartão.
 3. No MiSTer, abra Scripts e rode `Prince2_PTBR`.
 4. Abra o jogo em `_DOS Games`, `Prince of Persia 2 PT-BR`.
 
@@ -54,7 +62,7 @@ O tutorial mostra, passo a passo, como os textos, os acentos e as telas foram tr
 
 - [Ler o tutorial](tutorial/Tutorial.md)
 - [Baixar em PDF](tutorial/Tutorial.pdf)
-- [Baixar tutorial e scripts](tutorial.zip)
+- [Baixar tutorial e scripts](https://github.com/GuhClemente/Prince-of-Persia-2-DOS-PTBR/releases/latest/download/Tutorial_Prince2_DOS.zip)
 
 ## Outros jogos da série
 
