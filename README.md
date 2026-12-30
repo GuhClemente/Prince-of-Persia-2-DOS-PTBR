@@ -51,7 +51,7 @@ Se aparecer que o jogo é outra versão ou já foi modificado, a sua cópia não
 ## O que já foi testado
 
 - **No emulador:** todas as cenas, menus e começo das 14 fases.
-- **No MiSTer FPGA:** o jogo abre.
+- **No MiSTer FPGA:** o jogo abre e já foi jogado.
 - **Falta:** jogar todas as fases até o fim.
 
 Encontrou um erro? [Conte aqui](https://github.com/GuhClemente/Prince-of-Persia-2-DOS-PTBR/issues), de preferência com uma foto da tela.
