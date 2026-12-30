@@ -1,7 +1,7 @@
 # Gera em trabalho/jogo/ os .DAT (e o PRINCE.EXE, quando existir textos_exe.py) em portugues. uso: traduz.py
 import os, struct, glob
 from dat import le
-import acentos, txt4, som, textos_pt as T
+import acentos, txt4, textos_pt as T
 B = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); G = B + '/original/PPersia2/'; O = B + '/trabalho/jogo/'; os.makedirs(O, exist_ok=True)
 def grava(arq, muda):
     """muda = {(tag, id): dados sem a soma}. Guarda a ordem e as marcas do original"""
@@ -34,6 +34,4 @@ if __name__ == '__main__':
                     w = acentos.largura(F, 10, y)
                     if w > 276: print('  largo', w, y)
         M.update(im[arq]); grava(arq, M)
-    pt = B + '/dub/pcm/'; S = {('\0SND', int(os.path.basename(p)[:-3])): som.fecha(11000, open(p, 'rb').read()) for p in glob.glob(pt + '*.u8')}
-    if S: grava('NISDIGI.DAT', S)
     if os.path.exists(B + '/ferramentas/textos_exe.py'): import textos_exe; textos_exe.faz(G, O)

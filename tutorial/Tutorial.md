@@ -1,10 +1,10 @@
-# Como traduzir e dublar um jogo de MS-DOS
+# Como traduzir um jogo de MS-DOS
 
 **Estudo de caso: Prince of Persia 2: The Shadow and the Flame (1993) em português do Brasil**
 
 Tradução por @GuhClemente
 
-Este é um tutorial avançado. Ele mostra o caminho inteiro, do arquivo fechado ao jogo falando português, com os scripts que fizeram o trabalho. Os números e os exemplos são reais, inclusive os erros.
+Este é um tutorial avançado. Ele mostra o caminho inteiro, do arquivo fechado ao jogo em português, com os scripts que fizeram o trabalho. Os números e os exemplos são reais, inclusive os erros.
 
 ![Antes e depois](imagens/01_antes_e_depois.png)
 
@@ -17,9 +17,16 @@ Este é um tutorial avançado. Ele mostra o caminho inteiro, do arquivo fechado 
 | Mensagens do programa | `PRINCE.EXE` | 51 mensagens |
 | Fontes | `PRINCE.DAT` | 5 fontes, com acentos e @ novos |
 | Telas desenhadas | `NIS.DAT` e `TRANS.DAT` | 4 telas e 3 letras iniciais |
-| Falas | `NISDIGI.DAT` | 56 falas e 1 colagem de som |
 
-![O caminho](imagens/09_caminho.png)
+O caminho, com o programa de cada etapa:
+
+1. **Abrir** os arquivos: `dat.py`, `textos.py`, `shap.py`
+2. **Traduzir** os textos: `textos_pt.py`, `textos_exe.py`
+3. **Desenhar** acentos e telas: `acentos.py`, `imagens.py`
+4. **Fechar** o jogo: `traduz.py`, `instala.py`
+5. **Testar** tudo: `grava.py`
+
+> Este tutorial cobre textos, letras e imagens. A dublagem não faz parte dele.
 
 ### O que você precisa saber
 
@@ -28,21 +35,17 @@ Este é um tutorial avançado. Ele mostra o caminho inteiro, do arquivo fechado 
 
 ### O que você precisa ter
 
-- Python 3.10 ou mais novo e o `ffmpeg` instalados.
+- Python 3.10 ou mais novo. O `ffmpeg` só é usado nos testes.
 - A **sua** cópia do jogo. Ela não vem no pacote.
-- Uma conta na Fish Audio, só para gerar as vozes.
-- Uma placa de vídeo NVIDIA ajuda na conferência das falas, mas não é obrigatória.
 
 ```
 pip install -r requirements.txt
 ```
 
-## 2. Quatro regras antes de começar
+## 2. Duas regras antes de começar
 
 1. **Nunca altere o original.** Copie o jogo para `original/PPersia2` e deixe lá. Os scripts só leem essa pasta.
 2. **Não publique o jogo.** Compartilhe os seus scripts, textos e imagens de explicação. O jogo pertence aos donos dele.
-3. **Use vozes que você tem direito de usar.** Não copie a voz de uma pessoa real sem autorização. No YouTube, avise que as vozes são sintéticas.
-4. **Não escreva a sua chave dentro de um script.** Ela fica na variável `FISH_API_KEY`, fora dos arquivos.
 
 Para conferir se a sua cópia é a mesma deste tutorial:
 
@@ -66,7 +69,7 @@ O primeiro passo não é traduzir. É descobrir qual arquivo guarda o quê. Trê
 | `PRINCE.DAT` | fontes, menus, créditos, recordes |
 | `NIS.DAT` | imagens e legendas das cenas |
 | `TRANS.DAT` | título e a cena da mãe do Príncipe |
-| `NISDIGI.DAT` | falas das cenas |
+| `NISDIGI.DAT` | sons das cenas |
 | `DIGISND.DAT` | efeitos de som da ação |
 
 ## 4. O formato .DAT
@@ -192,41 +195,9 @@ Para montar as palavras em português:
 - **uma obra de:** letras de "a game by", "presents" e "Jordan".
 - **Iniciais N e M:** o `N` foi desenhado; o `M` já existia em outra cena.
 
-## 8. Abrir as vozes originais
+## 8. Traduzir sem parecer tradução
 
-```
-python ferramentas/som.py
-python ferramentas/ouve_en.py 0 1
-python ferramentas/f0_en.py
-```
-
-O primeiro comando tira as falas do jogo. O segundo transcreve com o Whisper. O terceiro mede o tom, a duração e o volume. **Na primeira vez, o Whisper baixa o modelo da internet**, com cerca de 1,5 GB.
-
-O formato do som:
-
-| Tamanho | Significado |
-|---|---|
-| 1 byte | tipo do item, sempre 1 |
-| 2 bytes | amostras por segundo |
-| 1 byte | `08` = som simples; `ff` = comprimido |
-| 2 bytes | tamanho |
-| 4 bytes | zeros |
-
-O som comprimido guarda só a diferença entre uma amostra e a seguinte. Para gravar, use o tipo simples, que o jogo também aceita. O arquivo fica maior, mas não perde qualidade.
-
-> **Detalhe que engana:** o arquivo diz 11.000 amostras por segundo, mas a Sound Blaster toca a 11.111. Prepare as falas em 11.111 e mantenha 11.000 no cabeçalho.
-
-## 9. O roteiro: traduzir sem parecer tradução
-
-O roteiro fica em `dub/roteiro_ptbr.txt`, uma fala por linha:
-
-```
-27021|jaffar|[angry][shouting]|Guardas! Prendam esse homem! Prendam!
-```
-
-São quatro campos: número do som, personagem, emoção e texto.
-
-A primeira versão deste trabalho estava correta e dura. Ela foi refeita, com 29 falas regravadas:
+A primeira versão deste trabalho estava correta e dura. Ela foi refeita:
 
 | Primeira versão | Versão final |
 |---|---|
@@ -242,92 +213,18 @@ Como evitar esse retrabalho:
 1. Traduza olhando o inglês.
 2. **Feche o inglês** e leia tudo em voz alta.
 3. Onde você tropeçar, reescreva.
-4. Só então grave as vozes.
+4. Só então feche o jogo.
 
-Escreva pensando também na voz. "Vingue-nos" ficou incompreensível na fala sintética. "Vingue seus pais!" ficou claro e ainda faz sentido na cena.
-
-## 10. Elenco
-
-![Tom das vozes](imagens/06_tom_das_vozes.png)
-
-Escolha vozes por medida, não só por gosto. Ponha os códigos das candidatas em `dub/vozes.json` e rode:
-
-```powershell
-$env:FISH_API_KEY = "sua_chave"
-python dub/audicao.py gera 0 1
-python dub/audicao.py mede
-```
-
-Todas leem a mesma frase. O resultado mostra o tom (`f0`), a variação do tom e a clareza. Depois ouça as melhores e escreva a escolhida em `elenco`, no mesmo arquivo.
-
-| Personagem | Falas | Tom medido |
-|---|---|---|
-| Narrador | 35 | 84 a 105 Hz |
-| Jaffar | 5 | 86 a 115 Hz |
-| Mãe do Príncipe | 10 | 197 a 245 Hz |
-| Princesa | 6 | 243 a 312 Hz |
-
-Teste a voz gritando, não só falando calmo. Uma voz boa na calma pode mudar de pessoa no grito.
-
-**Confira o sotaque.** Uma voz marcada como "português" pode puxar para Portugal, às vezes só em algumas palavras. As medidas de tom e clareza não mostram isso: a primeira versão desta dublagem passou nelas e precisou ser regravada. Ouça cada fala procurando vogais engolidas e o "s" chiado no fim das palavras, grave várias tomadas e fique com a mais brasileira.
-
-Para gerar todas as falas:
-
-```
-python dub/gerar.py 0 1
-```
-
-O script usa só o modelo gratuito. Se ele falhar, o programa para em vez de trocar para um modelo pago.
-
-## 11. Encaixar a voz no jogo
-
-![Som das falas](imagens/05_som_das_falas.png)
-
-```
-python dub/mixar.py
-python dub/pesadelo.py
-```
-
-O `mixar.py` faz, em cada fala:
-
-1. Corta o silêncio do começo e do fim.
-2. Tira o ronco abaixo de 70 Hz e segura os picos.
-3. Põe eco na voz da mãe, como no original.
-4. **Mede o volume da fala original e deixa a nova igual.**
-5. Limita o pico em 95% e termina em silêncio, para não estalar.
-6. Converte para 8 bits.
-
-O jogo espera a fala acabar, então ela pode ser mais longa que a original. O limite é de 5,85 segundos, porque o tamanho do som precisa caber em 65.535 bytes.
-
-O `pesadelo.py` cuida de um caso especial: um som que é uma colagem de falas com eco. Ele refaz a colagem com as vozes em português. Rode sempre depois do `mixar.py`.
-
-> **Leve o volume a sério.** Um som com tamanho errado pode virar um barulho muito alto. Meça o pico e compare com o original antes de ouvir no fone.
-
-## 12. Conferir as falas
-
-```
-python dub/confere.py 0 1
-```
-
-O Whisper ouve o som já convertido e compara com o roteiro. A nota vai de 0 a 1. Abaixo de 0,97, ouça você mesmo. Para refazer uma fala com três tentativas e ficar com a melhor:
-
-```
-python dub/retoma.py 3 27018
-python dub/mixar.py 27018
-```
-
-A nota mede clareza, não atuação. O seu ouvido decide a emoção.
-
-## 13. Fechar o jogo
+## 9. Fechar o jogo
 
 ```
 python ferramentas/traduz.py
 python ferramentas/instala.py
 ```
 
-O primeiro cria os cinco arquivos traduzidos em `trabalho/jogo`. O segundo junta com uma cópia do original em `pronto/PPersia2_PTBR`.
+O primeiro cria os arquivos traduzidos em `trabalho/jogo`. O segundo junta com uma cópia do original em `pronto/PPersia2_PTBR`.
 
-## 14. Testar tudo
+## 10. Testar tudo
 
 ![Fases](imagens/08_quatorze_fases.png)
 
@@ -351,15 +248,6 @@ python teste/grava.py pronto/PPersia2_PTBR saida "YIPPEEYAHOO NIS9" "w1100 f w30
 
 `w1100` espera 1.100 quadros, a 60 por segundo. `f` tira uma foto. `k13` aperta Enter.
 
-Com o som gravado, dá para provar que a fala certa tocou:
-
-```powershell
-ffmpeg -i saida/video.mp4 -ar 44100 -ac 2 som.wav
-python teste/acha_voz.py som.wav 28001 28002
-```
-
-O `acha_voz.py` procura a fala em português e a original dentro do som, e mostra qual delas aparece e em que segundo.
-
 ### Lista de testes
 
 - Abertura inteira, até os créditos
@@ -368,9 +256,8 @@ O `acha_voz.py` procura a fala em português e a original dentro do som, e mostr
 - Opções, salvar, carregar, pausa, som e música
 - Morte e avisos de tempo
 - Final e Hall da Fama
-- Comparação do volume com o jogo original
 
-## 15. Erros reais e como foram resolvidos
+## 11. Erros reais e como foram resolvidos
 
 ![Erros](imagens/07_erros_reais.png)
 
@@ -381,37 +268,28 @@ O `acha_voz.py` procura a fala em português e a original dentro do som, e mostr
 | "Nal como chegou" | a inicial trocada foi a de outra cena | conferir o número de cada imagem |
 | Til borrado | traço curto demais para a sombra | redesenhar com 4 pontos |
 | Título da coluna passa da caixa | "Tempo" é mais largo que "Time" | trocar por "Min." |
-| Script não acha as falas | o PowerShell gravou uma marca invisível no arquivo | salvar em UTF-8 sem BOM |
 | Som lento no teste | emuladores demais ao mesmo tempo | rodar menos de cada vez |
 
-## 16. Receita completa
+## 12. Receita completa
 
 Com a sua cópia do jogo em `original/PPersia2`:
 
 ```powershell
 pip install -r requirements.txt
 python ferramentas/prepara.py
-python ferramentas/som.py
-$env:FISH_API_KEY = "sua_chave"
-python dub/gerar.py 0 1
-python dub/mixar.py
-python dub/pesadelo.py
-python dub/confere.py 0 1
 python ferramentas/traduz.py
 python ferramentas/instala.py
 ```
 
-Antes do `gerar.py`, preencha o elenco em `dub/vozes.json`.
+As falas continuam as do seu jogo original.
 
-Para uma versão só com textos, pule as linhas da pasta `dub`. O `traduz.py` mantém as vozes originais quando não encontra as novas.
-
-## 17. Jogar
+## 13. Jogar
 
 **No PC:** abra a pasta `pronto/PPersia2_PTBR` em um emulador de MS-DOS, como o motor do [Karamelo](https://karamelo-emu.com) ou o DOSBox, e rode `PRINCE`.
 
 **No MiSTer:** o núcleo ao486 precisa de um disco virtual com o MS-DOS e o jogo dentro. Guarde a versão em português em um disco separado do original. Assim, um nunca estraga o outro.
 
-## 18. Levar a ideia para outro jogo
+## 14. Levar a ideia para outro jogo
 
 Os scripts servem para este jogo. O método serve para quase todos:
 
@@ -420,15 +298,15 @@ Os scripts servem para este jogo. O método serve para quase todos:
 3. Escreva um leitor que percorra o arquivo inteiro sem sobrar nem faltar byte.
 4. Escreva o gravador e teste sem mudar nada.
 5. Troque **uma** palavra e veja no jogo.
-6. Faça uma cena inteira, com voz, antes de fazer todas.
+6. Faça uma cena inteira antes de fazer todas.
 7. Só então faça o resto.
 
-## 19. O que este trabalho não cobre
+## 15. O que este trabalho não cobre
 
 - Nenhuma fase foi jogada até o fim com a versão em português.
 - As mensagens de erro de disco, impressora e memória foram traduzidas, mas não apareceram nos testes.
 - O programa `SETUP.EXE` continua em inglês. Não é preciso usá-lo.
-- Gritos e a fórmula mágica inventada são os sons originais.
+- As vozes: a dublagem está pronta nos pacotes, mas não é explicada aqui.
 - Os endereços do `PRINCE.EXE` valem para a versão conferida pelo `prepara.py`.
 
 ## Os scripts
@@ -441,13 +319,8 @@ Os scripts servem para este jogo. O método serve para quase todos:
 | `ferramentas/txt4.py` | abre e fecha os textos comprimidos |
 | `ferramentas/fontes.py`, `acentos.py` | leem a fonte e criam os acentos |
 | `ferramentas/shap.py`, `imagens.py` | abrem e criam as imagens |
-| `ferramentas/som.py` | abre e fecha os sons |
-| `ferramentas/ouve_en.py`, `f0_en.py` | transcrevem e medem as falas originais |
 | `ferramentas/textos_pt.py`, `textos_exe.py` | a tradução |
 | `ferramentas/traduz.py`, `instala.py` | montam o jogo em português |
-| `dub/roteiro_ptbr.txt`, `vozes.json` | roteiro e elenco |
-| `dub/audicao.py`, `gerar.py`, `retoma.py` | escolhem, geram e refazem vozes |
-| `dub/mixar.py`, `pesadelo.py`, `confere.py` | preparam e conferem as falas |
-| `teste/grava.py`, `acha_voz.py` | testam o jogo sozinhos |
+| `teste/grava.py` | testa o jogo sozinho |
 
-Prince of Persia 2 pertence aos seus respectivos donos. Este material não inclui o jogo e não tem ligação com os donos da marca. As vozes em português são sintéticas, feitas com inteligência artificial.
+Prince of Persia 2 pertence aos seus respectivos donos. Este material não inclui o jogo e não tem ligação com os donos da marca.

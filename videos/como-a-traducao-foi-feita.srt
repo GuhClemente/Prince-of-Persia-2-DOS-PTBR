@@ -1,0 +1,390 @@
+1
+00:00:00,500 --> 00:00:02,640
+Como ousa falar com a Princesa?
+
+2
+00:00:03,120 --> 00:00:06,000
+Guardas! Prendam esse homem! Prendam!
+
+3
+00:00:06,699 --> 00:00:08,679
+Como ousa falar com a Princesa?
+
+4
+00:00:09,780 --> 00:00:12,730
+Guardas! Prendam esse homem! Prendam!
+
+5
+00:00:13,550 --> 00:00:17,360
+Esse aqui é o Prince
+of Persia 2, de 1993.
+
+6
+00:00:17,750 --> 00:00:20,240
+E agora, ele fala português do Brasil!
+
+7
+00:00:20,550 --> 00:00:23,350
+Nesse vídeo, eu abro o jogo
+por dentro e te mostro,
+
+8
+00:00:23,370 --> 00:00:26,800
+passo a passo, como a tradução
+e a dublagem foram feitas.
+
+9
+00:00:26,870 --> 00:00:29,100
+E o tutorial completo, com os scripts,
+
+10
+00:00:29,230 --> 00:00:30,080
+tá na descrição.
+
+11
+00:00:31,250 --> 00:00:33,120
+Primeiro, o tamanho do trabalho.
+
+12
+00:00:33,290 --> 00:00:34,820
+São cinco arquivos pra mudar.
+
+13
+00:00:35,090 --> 00:00:38,000
+Neles ficam as legendas,
+os menus, os créditos,
+
+14
+00:00:38,150 --> 00:00:40,040
+as telas desenhadas e as falas.
+
+15
+00:00:40,170 --> 00:00:42,600
+Só de voz, são cinquenta e seis falas,
+
+16
+00:00:42,650 --> 00:00:43,960
+com quatro personagens.
+
+17
+00:00:44,090 --> 00:00:46,740
+E a regra número um:
+nunca mexer no original.
+
+18
+00:00:46,970 --> 00:00:48,599
+A gente faz tudo numa cópia.
+
+19
+00:00:49,650 --> 00:00:52,600
+O jogo guarda quase tudo
+em arquivos com final DAT.
+
+20
+00:00:52,810 --> 00:00:54,420
+Cada um é tipo uma estante.
+
+21
+00:00:54,510 --> 00:00:57,300
+No fim tem um índice, que
+diz o tipo de cada item,
+
+22
+00:00:57,450 --> 00:00:59,680
+o número, onde ele começa e o tamanho.
+
+23
+00:00:59,930 --> 00:01:02,200
+E cada item tem um byte de conferência.
+
+24
+00:01:02,330 --> 00:01:03,220
+Trocou um texto?
+
+25
+00:01:03,570 --> 00:01:05,500
+Aí você precisa refazer essa conta,
+
+26
+00:01:05,610 --> 00:01:06,960
+e o índice inteiro também.
+
+27
+00:01:08,116 --> 00:01:10,746
+Com a estante aberta,
+os textos aparecem.
+
+28
+00:01:10,856 --> 00:01:12,946
+Nas cenas, a legenda pode crescer.
+
+29
+00:01:13,076 --> 00:01:15,806
+Já as mensagens de dentro
+do programa têm limite:
+
+30
+00:01:16,056 --> 00:01:18,266
+nunca podem ficar
+maiores que o original,
+
+31
+00:01:18,496 --> 00:01:20,446
+senão elas invadem o texto seguinte.
+
+32
+00:01:20,536 --> 00:01:24,476
+E tem uma pegadinha: a barra de baixo
+da tela apaga qualquer letra com
+
+33
+00:01:24,496 --> 00:01:25,126
+acento.
+
+34
+00:01:25,396 --> 00:01:27,846
+O jeito foi trocar a
+palavra música por trilha.
+
+35
+00:01:28,883 --> 00:01:29,913
+E os acentos?
+
+36
+00:01:30,123 --> 00:01:31,813
+A fonte do jogo não tinha nenhum.
+
+37
+00:01:32,043 --> 00:01:34,933
+Cada letra acentuada foi
+montada com a letra original,
+
+38
+00:01:35,203 --> 00:01:37,553
+mais um acento desenhado
+ponto por ponto.
+
+39
+00:01:37,743 --> 00:01:41,593
+São duas camadas: o corpo claro,
+e a sombra laranja por cima.
+
+40
+00:01:41,743 --> 00:01:44,893
+Se o acento for fininho
+demais, a sombra cobre tudo.
+
+41
+00:01:44,983 --> 00:01:46,653
+Por isso o til ficou mais largo.
+
+42
+00:01:47,063 --> 00:01:49,553
+Até a arroba da assinatura
+eu tive que desenhar.
+
+43
+00:01:50,583 --> 00:01:53,193
+Tem palavra que não é texto, é desenho.
+
+44
+00:01:53,303 --> 00:01:54,573
+O título, por exemplo.
+
+45
+00:01:54,903 --> 00:01:58,933
+O jeito foi recortar as letras que já
+existiam e montar as palavras novas.
+
+46
+00:01:59,083 --> 00:02:02,453
+As letras de The Shadow and the
+Flame viraram A Sombra e a Chama.
+
+47
+00:02:02,743 --> 00:02:03,913
+Faltava a letra C?
+
+48
+00:02:04,103 --> 00:02:05,813
+Ela nasceu de um O cortado.
+
+49
+00:02:05,983 --> 00:02:08,033
+E o B é um L com um O encostado.
+
+50
+00:02:09,049 --> 00:02:11,019
+E a maior lição não foi técnica.
+
+51
+00:02:11,249 --> 00:02:14,099
+A primeira versão dizia:
+tecla para continuar.
+
+52
+00:02:14,429 --> 00:02:15,479
+Ninguém fala assim!
+
+53
+00:02:15,669 --> 00:02:17,336
+Aí o texto inteiro foi revisto.
+
+54
+00:02:17,356 --> 00:02:19,289
+Prendam-no virou prendam esse homem.
+
+55
+00:02:19,309 --> 00:02:21,819
+Vinte e nove falas foram regravadas.
+
+56
+00:02:21,929 --> 00:02:24,299
+Tradução boa é aquela
+que ninguém percebe.
+
+57
+00:02:25,316 --> 00:02:26,966
+Depois, vem o teste.
+
+58
+00:02:27,176 --> 00:02:31,126
+Um emulador abre o jogo sozinho,
+aperta as teclas e tira fotos.
+
+59
+00:02:31,356 --> 00:02:35,826
+Foi assim com as cenas, os menus, a
+morte e o começo das quatorze fases.
+
+60
+00:02:35,996 --> 00:02:36,966
+E valeu a pena!
+
+61
+00:02:37,116 --> 00:02:39,726
+Numa das fotos apareceu:
+Nal como chegou.
+
+62
+00:02:39,956 --> 00:02:42,066
+Era a letra T, trocada por um N.
+
+63
+00:02:42,416 --> 00:02:46,106
+Se eu não olhasse cena por cena,
+esse erro ia parar no jogo final.
+
+64
+00:02:47,423 --> 00:02:50,253
+Pra fechar, o jogo vira um
+disco e vai pro MiSTer,
+
+65
+00:02:50,363 --> 00:02:53,753
+um aparelho que recria
+computadores e videogames antigos.
+
+66
+00:02:53,903 --> 00:02:57,673
+Ele também roda no PC, no
+motor de MS-DOS do Karamelo,
+
+67
+00:02:57,743 --> 00:02:59,193
+o meu emulador gratuito.
+
+68
+00:03:00,283 --> 00:03:01,793
+Chega de conversa.
+
+69
+00:03:01,863 --> 00:03:02,953
+Olha só como ficou!
+
+70
+00:03:04,099 --> 00:03:07,279
+Princesa, diz o Príncipe,
+por que me olha desse jeito?
+
+71
+00:03:13,249 --> 00:03:15,229
+Como ousa falar com a Princesa?
+
+72
+00:03:16,329 --> 00:03:19,279
+Guardas! Prendam esse homem! Prendam!
+
+73
+00:03:20,389 --> 00:03:21,749
+Não façam mal a ele!
+
+74
+00:03:23,229 --> 00:03:24,899
+É só um pobre mendigo louco.
+
+75
+00:03:25,359 --> 00:03:28,249
+Atrás dele! Não deixem que escape!
+
+76
+00:03:29,229 --> 00:03:31,099
+Não se preocupe, querida.
+
+77
+00:03:31,919 --> 00:03:33,349
+Ele não vai longe.
+
+78
+00:03:34,566 --> 00:03:38,976
+Esta já foi uma grande cidade,
+governada por um filho de reis.
+
+79
+00:03:39,126 --> 00:03:43,666
+Os exércitos das trevas o mataram
+e destruíram seu palácio.
+
+80
+00:03:43,736 --> 00:03:45,606
+Eu morri ao lado dele.
+
+81
+00:03:45,846 --> 00:03:50,726
+Só você se salvou, meu filho. Eu
+o deixei partir para que vivesse.
+
+82
+00:03:51,816 --> 00:03:54,206
+Esta era a espada do seu pai.
+
+83
+00:03:55,296 --> 00:03:58,136
+Vingue seus pais! Vingue seus pais!
+
+84
+00:04:18,282 --> 00:04:22,792
+O tutorial avançado tem PDF,
+documentação e todos os scripts.
+
+85
+00:04:22,982 --> 00:04:26,443
+Só não tem o jogo: você precisa
+usar a sua própria cópia.
+
+86
+00:04:26,463 --> 00:04:28,852
+E aí, qual jogo você
+quer ver em português?
+
+87
+00:04:29,042 --> 00:04:30,232
+Escreve nos comentários!
+
+88
+00:04:30,362 --> 00:04:32,513
+Se você curtiu, se inscreve no canal.
+
+89
+00:04:32,683 --> 00:04:33,472
+Até a próxima!
